@@ -3,8 +3,11 @@
 archive_anon_pvp.py — nightly job that moves anonymous PvP results
 (winner_email IS NULL) from previous days into anonymous_pvp_results.
 
-Run via cron at midnight UTC:
-  0 0 * * * /home/ubuntu/venv/bin/python /home/ubuntu/git/minesweeper.org/scripts/archive_anon_pvp.py >> /home/ubuntu/logs/archive_anon_pvp.log 2>&1
+Run via cron at midnight UTC, from the live production copy (/home/ubuntu/minesweeper follows blue/green):
+  0 0 * * * cd /home/ubuntu/minesweeper && venv/bin/python scripts/archive_anon_pvp.py >> /tmp/archive_anon_pvp.log 2>&1
+(The earlier line pointed at /home/ubuntu/venv and /home/ubuntu/logs, which don't exist, so it never ran
+until 2026-12-06; the 120 rows it then moved are backed up in
+/data3/backups/minesweeper/pvp_results-anonymous-before-archive-20261206.sql.gz.)
 """
 import sys
 import os
