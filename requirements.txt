@@ -3,7 +3,7 @@ annotated-types==0.7.0
 anyio==4.15.1
 apscheduler==3.11.3
 asgiref==3.11.1
-authlib==1.9.9
+authlib==1.9.10
 better-profanity==0.7.0
 certifi==2026.10.23
 cffi==2.1.1
@@ -17,13 +17,13 @@ gunicorn==27.0.1
 h11==0.16.0
 httpcore==1.0.9
 httptools==0.9.0
-httpx==0.28.1
+httpx==0.29.0
 idna==3.15
 itsdangerous==2.2.0
 jinja2==3.1.6
 joserfc==1.7.6
 limits==5.8.0
-markdown==3.11.3
+markdown==3.11.4
 markupsafe==3.0.4
 opentelemetry-api==1.45.2
 opentelemetry-exporter-http-transport[requests]==0.66b2
@@ -58,7 +58,7 @@ typing-extensions==4.16.0
 typing-inspection==0.4.5
 tzlocal==5.3.1
 urllib3==2.8.0
-uvicorn==0.54.0
+uvicorn==0.55.0
 uvloop==0.23.0 ; sys_platform != "win32"
 websockets==16.0
 wrapt==1.17.3
