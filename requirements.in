@@ -9,7 +9,14 @@
 # CI until both files pin identical versions.
 
 fastapi==0.165.0
-uvicorn[standard]==0.54.0
+# uvicorn's "standard" extras, listed one by one without watchfiles: watchfiles is only for
+# `--reload` on a developer's machine (requirements-dev.in), so the servers don't need it.
+uvicorn==0.54.0
+httptools==0.9.0
+uvloop==0.23.0; sys_platform != "win32"
+websockets==16.0
+python-dotenv==1.2.2
+pyyaml==6.0.4
 gunicorn==27.0.1
 jinja2==3.1.6
 python-multipart==0.0.34
