@@ -20,8 +20,8 @@ updates:
         patterns:
           - "*"
 
-  # Minesweeper mobile app (Expo). Expo SDK and React Native majors move
-  # together and need a manual SDK upgrade, so only minor/patch PRs here.
+  # Minesweeper mobile app (Expo). Dependabot handles everything except the
+  # Expo-managed packages below.
   - package-ecosystem: "npm"
     directory: "/mobile/msmobile"
     schedule:
@@ -33,18 +33,24 @@ updates:
       msmobile-dependencies:
         patterns:
           - "*"
+    # Expo pins the exact versions of these for each SDK, and Dependabot can't
+    # move them together (#83, #86, #87 and #90 all failed `expo install --check`).
+    # Update them with `npx expo install --fix` in a normal PR instead.
     ignore:
       - dependency-name: "expo"
-        update-types: ["version-update:semver-major"]
       - dependency-name: "expo-*"
-        update-types: ["version-update:semver-major"]
+      - dependency-name: "@expo/*"
+      - dependency-name: "jest-expo"
       - dependency-name: "react"
-        update-types: ["version-update:semver-major"]
+      - dependency-name: "react-dom"
       - dependency-name: "react-native"
-        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: "@react-native-async-storage/async-storage"
+      - dependency-name: "react-native-safe-area-context"
+      - dependency-name: "react-native-screens"
+      - dependency-name: "react-native-webview"
 
-  # Numbers Match mobile app. Stays on its Expo canary build for now
-  # (decision 2026-10-11), so Expo packages are not updated here.
+  # Numbers Match mobile app (Expo). Dependabot handles everything except the
+  # Expo-managed packages below.
   - package-ecosystem: "npm"
     directory: "/mobile/nmmobile"
     schedule:
@@ -56,11 +62,18 @@ updates:
       nmmobile-dependencies:
         patterns:
           - "*"
+    # Expo pins the exact versions of these for each SDK, and Dependabot can't
+    # move them together (#83, #86, #87 and #90 all failed `expo install --check`).
+    # Update them with `npx expo install --fix` in a normal PR instead.
     ignore:
       - dependency-name: "expo"
       - dependency-name: "expo-*"
       - dependency-name: "@expo/*"
+      - dependency-name: "jest-expo"
       - dependency-name: "react"
-        update-types: ["version-update:semver-major"]
+      - dependency-name: "react-dom"
       - dependency-name: "react-native"
-        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: "@react-native-async-storage/async-storage"
+      - dependency-name: "react-native-safe-area-context"
+      - dependency-name: "react-native-screens"
+      - dependency-name: "react-native-webview"
