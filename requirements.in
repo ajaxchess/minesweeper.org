@@ -8,10 +8,10 @@
 # the lock with the second command above. tests/test_requirements_sync.py fails
 # CI until both files pin identical versions.
 
-fastapi==0.168.1
+fastapi==0.168.3
 # uvicorn's "standard" extras, listed one by one without watchfiles: watchfiles is only for
 # `--reload` on a developer's machine (requirements-dev.in), so the servers don't need it.
-uvicorn==0.57.0
+uvicorn==0.58.0
 httptools==0.9.0
 uvloop==0.24.0; sys_platform != "win32"
 websockets==17.4
@@ -19,12 +19,12 @@ python-dotenv==1.2.4
 pyyaml==6.0.5
 gunicorn==27.0.1
 jinja2==3.1.6
-python-multipart==0.0.34
+python-multipart==0.0.37
 sqlalchemy==2.1.10
 pymysql==1.2.4
 cryptography==51.0.1
-apscheduler==3.11.3
-authlib==1.9.11
+apscheduler==3.11.4
+authlib==1.9.12
 httpx==0.29.0
 itsdangerous==2.2.0
 Markdown==3.11.4
